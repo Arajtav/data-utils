@@ -1,0 +1,6 @@
+[package]
+name = "data-utils"
+edition = "2024"
+publish = false
+
+[dependencies]
