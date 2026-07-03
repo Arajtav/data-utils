@@ -1,6 +1,8 @@
 /// Calculates Shannon's entropy.
 /// The result is normalized from 0 to 1.
-pub fn entropy(data: &[u8]) -> f64 {
+pub fn entropy<D: AsRef<[u8]>>(data: D) -> f64 {
+    let data = data.as_ref();
+
     let mut points = [0.0; 256];
     for &b in data {
         points[b as usize] += 1.0;
@@ -30,7 +32,7 @@ mod tests {
 
     #[test]
     fn test_empty() {
-        assert_eq!(entropy(&[]), 0.0);
+        assert_eq!(entropy(""), 0.0);
     }
 
     #[test]
